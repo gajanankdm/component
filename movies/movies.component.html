@@ -1,0 +1,56 @@
+<div class="container mt-5">
+<h3 class="text-center">Movie-Crud</h3>
+    <div class="row">
+        <div class=" col-md-6 offset-3">
+            
+                <mat-card class="movie-card">
+
+                    <mat-card-content>
+
+                        <div class="form-group">
+                            <label for="title">Movie Title </label>
+                            <input #movietitle type="text" class="form-control">
+                            <label for="description">Movie Description </label>
+                            <input #moviedes type="text" class="form-control">
+                            <label for="url">Movie_url </label>
+                            <input #movieurl type="text" class="form-control">
+
+                        </div>
+                    </mat-card-content>
+
+                    <mat-card-actions class="text-center">
+
+                        <button *ngIf="!iseditmode"  (click)="onAdddMovie()" mat-raised-button class="btn btn-block" color="primary">Add Movie Here</button>
+                         <button *ngIf="iseditmode" (click)="onupdate()"  mat-raised-button class="btn btn-block" color="primary">Update Movie</button>
+                    </mat-card-actions>
+                </mat-card>
+
+        </div>
+
+    </div>
+
+
+    <div class="row mt-5">
+        <div class="col-md-4 mb-3" *ngFor="let movie of moviesArr trackBy:trackById">
+
+            <mat-card class="movie-card">
+                <mat-card-title>
+                    <h3>{{ movie.name }}</h3>
+                </mat-card-title>
+
+                <img mat-card-image class="img-fluid" [src]="movie.image" alt="{{movie.name}}">
+
+                <mat-card-content>
+
+                    <p>{{ movie.description }}</p>
+                </mat-card-content>
+
+                <mat-card-actions class="d-flex justify-content-between">
+
+                    <button (click)="onedit(movie)" mat-raised-button color="primary">edit</button>
+                    <button (click)="onremove(movie.id)" mat-raised-button color="accent">remove</button>
+                </mat-card-actions>
+            </mat-card>
+        </div>
+    </div>
+</div>
