@@ -1,20 +1,20 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef,  ViewChild } from '@angular/core';
 import { Imovie } from '../../models/movie';
 import { moviesData } from '../../const/movie';
 import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 @Component({
   selector: 'app-movies',
   templateUrl: './movies.component.html',
   styleUrls: ['./movies.component.scss']
 })
-export class MoviesComponent implements OnInit {
+export class MoviesComponent  {
   moviesArr: Array<Imovie> = moviesData
   editid!: string
   constructor(private _snackbar: MatSnackBar) { }
 
-  ngOnInit(): void {
-  }
+ 
 
   @ViewChild('movietitle') movietitle!: ElementRef
   @ViewChild('moviedes') moviedes!: ElementRef
